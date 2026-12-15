@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Nooks — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="title-block">
+      <h1>Twin Nooks</h1>
+      <p class="subtitle">Spot the Difference</p>
+    </div>
+    <div class="hud-stats">
+      <div class="stat level-stat">
+        <span class="stat-label" id="level-label">Level 1 · Cozy Kitchen</span>
+        <span class="stat-big" id="counter">0 of 8 found</span>
+        <span class="stat-sub" id="remaining">8 differences to go</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-big" id="timer">0:00</span>
+        <span class="stat-sub" id="par">par 1:30</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-big" id="score">0</span>
+        <span class="stat-sub" id="streak">find one to start a streak</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Hints</span>
+        <span class="stat-big" id="hints">3</span>
+        <span class="stat-sub" id="misclicks">0 misclicks</span>
+      </div>
+    </div>
+    <div class="hud-buttons">
+      <button id="hint-btn" type="button">Hint <kbd>H</kbd></button>
+      <button id="restart-btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="menu-btn" type="button">Levels</button>
+    </div>
+  </header>
+
+  <div id="progress-row">
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+
+  <section id="panels">
+    <figure class="panel-wrap" id="wrap-left">
+      <figcaption><span class="badge">A</span> Original</figcaption>
+      <div class="panel" id="panel-left"></div>
+    </figure>
+    <figure class="panel-wrap" id="wrap-right">
+      <figcaption><span class="badge twin">B</span> The Twin</figcaption>
+      <div class="panel" id="panel-right"></div>
+    </figure>
+  </section>
+
+  <p id="message" role="status" aria-live="polite">Click a difference on either picture.</p>
+  <p id="howto">Mouse or touch: click the spot that changed. Keyboard: arrow keys move the ring, Enter guesses, Tab swaps picture, H hints, R restarts. A wrong click adds 5 seconds.</p>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-card"></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
